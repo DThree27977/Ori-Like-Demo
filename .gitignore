@@ -1,0 +1,9 @@
+.godot/
+tools/godot-4.3/
+tools/*.zip
+tools/*.log
+preview.png
+player-*.png
+*.png.import
+tools/*.bak
+tools/*_phase1.gd.txt

@@ -1,0 +1,1037 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Shader" path="res://shaders/emission.gdshader" id="1_a5dwh"]
+[ext_resource type="Shader" path="res://shaders/glowing_grass.gdshader" id="2_kstr2"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_32dpv"]
+light_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_58qwh"]
+shader = ExtResource("1_a5dwh")
+shader_parameter/energy = 2.4
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8mn7n"]
+shader = ExtResource("2_kstr2")
+shader_parameter/root_color = null
+shader_parameter/tip_color = null
+shader_parameter/energy = null
+shader_parameter/sway_pixels = null
+shader_parameter/wind_speed = null
+shader_parameter/spatial_frequency = null
+
+[sub_resource type="Gradient" id="Gradient_onipq"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f4e2v"]
+gradient = SubResource("Gradient_onipq")
+
+[sub_resource type="Curve" id="Curve_6crcj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.03), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_jx10x"]
+offsets = PackedFloat32Array(0, 0.18, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0.17, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q5w5u"]
+gradient = SubResource("Gradient_jx10x")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Curve" id="Curve_xfue6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.03), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_uhw38"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.03), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_2cqw3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.03), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_xl358"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.03), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ijjl6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.03), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ofrkl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.03), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ns0vx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.03), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_cfqa5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.03), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="MossPlatform" type="StaticBody2D"]
+collision_mask = 0
+
+[node name="Rock" type="Polygon2D" parent="."]
+color = Color(0.321569, 0.490196, 0.533333, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 0, 420, 0, 400, 65, 339, 98, 290, 155, 210, 124, 140, 182, 88, 112, 21, 72)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 420, 0, 400, 65, 339, 98, 290, 155, 210, 124, 140, 182, 88, 112, 21, 72)
+
+[node name="EarthLip" type="Polygon2D" parent="."]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.0901961, 0.184314, 0.219608, 1)
+antialiased = true
+polygon = PackedVector2Array(0, 0, 420, 0, 392, 24, 320, 18, 245, 32, 150, 19, 60, 30)
+
+[node name="RockFacetA" type="Polygon2D" parent="."]
+color = Color(0.227451, 0.403922, 0.486275, 1)
+antialiased = true
+polygon = PackedVector2Array(40, 40, 140, 182, 165, 72)
+
+[node name="RockFacetB" type="Polygon2D" parent="."]
+color = Color(0.211765, 0.313726, 0.392157, 1)
+antialiased = true
+polygon = PackedVector2Array(250, 35, 290, 155, 339, 98)
+
+[node name="MossSoftEdge" type="Line2D" parent="."]
+material = SubResource("ShaderMaterial_58qwh")
+points = PackedVector2Array(0, 1.34783, 10, -1.1779, 20, 0.406431, 30, -0.842013, 40, 1.29948, 50, 0.822929, 60, -1.26233, 70, -1.1554, 80, 0.292495, 90, -0.327947, 100, 0.648171, 110, -0.508683, 120, 0.933093, 130, -0.10152, 140, -0.996226, 150, -1.55882, 160, 1.0327, 170, -0.628501, 180, -1.45645, 190, -1.11013, 200, 0.0887052, 210, 1.58759, 220, 0.464463, 230, -0.995325, 240, -0.632887, 250, -1.69, 260, 0.874848, 270, -1.2052, 280, -1.25321, 290, 1.43929, 300, -0.528384, 310, 0.838877, 320, -0.345964, 330, 0.880805, 340, 1.30751, 350, -1.39358, 360, 0.883429, 370, 0.518922, 380, -1.04056, 390, 1.5881, 400, -0.733195, 410, -0.102947, 420, 0.624546)
+width = 9.0
+default_color = Color(0.06, 0.38, 0.27, 0.5)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="MossCore" type="Line2D" parent="."]
+material = SubResource("ShaderMaterial_58qwh")
+points = PackedVector2Array(0, 1.34783, 10, -1.1779, 20, 0.406431, 30, -0.842013, 40, 1.29948, 50, 0.822929, 60, -1.26233, 70, -1.1554, 80, 0.292495, 90, -0.327947, 100, 0.648171, 110, -0.508683, 120, 0.933093, 130, -0.10152, 140, -0.996226, 150, -1.55882, 160, 1.0327, 170, -0.628501, 180, -1.45645, 190, -1.11013, 200, 0.0887052, 210, 1.58759, 220, 0.464463, 230, -0.995325, 240, -0.632887, 250, -1.69, 260, 0.874848, 270, -1.2052, 280, -1.25321, 290, 1.43929, 300, -0.528384, 310, 0.838877, 320, -0.345964, 330, 0.880805, 340, 1.30751, 350, -1.39358, 360, 0.883429, 370, 0.518922, 380, -1.04056, 390, 1.5881, 400, -0.733195, 410, -0.102947, 420, 0.624546)
+width = 2.0
+default_color = Color(0.18, 0.78, 0.39, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Grass" type="Node2D" parent="."]
+
+[node name="Blade000" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(5, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.84992, 0, -1.29495, -6.34029, -0.589939, -13.2089, 1.10995, -6.34029, 1.84992, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade001" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(11.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.58603, 0, -1.81022, -13.1324, -1.69052, -27.3591, 1.55162, -13.1324, 2.58603, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade002" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(17.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.34842, 0, -1.64389, -12.9837, 3.15134, -27.0494, 1.40905, -12.9837, 2.34842, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade003" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(24.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.04387, 0, -1.43071, -11.5886, 0.851757, -24.1429, 1.22632, -11.5886, 2.04387, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade004" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(30.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.16589, 0, -1.51612, -7.71624, 4.15583, -16.0755, 1.29953, -7.71624, 2.16589, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade005" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(37, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.7593, 0, -1.93151, -12.2991, -2.58604, -25.6231, 1.65558, -12.2991, 2.7593, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade006" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(43.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.67999, 0, -1.876, -15.1766, -3.91124, -31.6179, 1.608, -15.1766, 2.67999, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade007" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(49.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.91949, 0, -2.04364, -16.2326, -1.45363, -33.818, 1.75169, -16.2326, 2.91949, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade008" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(56.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.43998, 0, -1.70798, -5.41821, 2.22199, -11.2879, 1.46399, -5.41821, 2.43998, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade009" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(62.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.12825, 0, -2.18978, -13.6515, 1.06234, -28.4405, 1.87695, -13.6515, 3.12825, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade010" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(69, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.50152, 0, -1.75107, -6.99758, 0.71429, -14.5783, 1.50091, -6.99758, 2.50152, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade011" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(75.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.86508, 0, -2.00556, -9.19632, 2.25577, -19.159, 1.71905, -9.19632, 2.86508, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade012" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(81.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.8499, 0, -1.29493, -16.0953, 7.92449, -33.5319, 1.10994, -16.0953, 1.8499, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade013" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(88.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.40317, 0, -2.38222, -12.025, 4.65238, -25.0522, 2.0419, -12.025, 3.40317, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade014" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(94.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.34169, 0, -1.63919, -16.0838, -5.76195, -33.5079, 1.40502, -16.0838, 2.34169, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade015" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(101, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.77329, 0, -1.2413, -7.99724, 0.872579, -16.6609, 1.06397, -7.99724, 1.77329, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade016" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(107.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.71779, 0, -1.20245, -8.3881, -1.0237, -17.4752, 1.03067, -8.3881, 1.71779, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade017" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(113.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.4635, 0, -2.42445, -12.658, -1.42844, -26.3708, 2.0781, -12.658, 3.4635, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade018" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(120.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.26513, 0, -2.28559, -11.1304, 3.43859, -23.1883, 1.95908, -11.1304, 3.26513, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade019" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(126.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.39187, 0, -1.67431, -4.81608, 2.09162, -10.0335, 1.43512, -4.81608, 2.39187, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade020" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(133, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.09198, 0, -2.16439, -8.09533, -1.72035, -16.8653, 1.85519, -8.09533, 3.09198, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade021" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(139.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.849, 0, -1.2943, -13.3314, 6.24138, -27.7737, 1.1094, -13.3314, 1.849, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade022" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(145.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.24953, 0, -1.57467, -16.1063, 7.04614, -33.5547, 1.34972, -16.1063, 2.24953, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade023" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(152.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.60929, 0, -1.12651, -5.1587, -0.864351, -10.7473, 0.965576, -5.1587, 1.60929, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade024" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(158.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.13699, 0, -2.19589, -15.8137, -7.34584, -32.9452, 1.88219, -15.8137, 3.13699, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade025" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(165, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.25508, 0, -1.57856, -6.58185, -0.943821, -13.7122, 1.35305, -6.58185, 2.25508, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade026" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(171.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.92673, 0, -1.34871, -6.48888, 0.304274, -13.5185, 1.15604, -6.48888, 1.92673, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade027" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(177.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.10502, 0, -2.17351, -13.8037, -1.25838, -28.7578, 1.86301, -13.8037, 3.10502, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade028" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(184.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.26037, 0, -1.58226, -5.1087, 0.602405, -10.6431, 1.35622, -5.1087, 2.26037, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade029" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(190.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.62283, 0, -1.83598, -13.398, 6.96872, -27.9125, 1.5737, -13.398, 2.62283, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade030" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(197, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.1453, 0, -1.50171, -8.20686, -4.87511, -17.0976, 1.28718, -8.20686, 2.1453, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade031" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(203.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.60809, 0, -1.12566, -9.14937, 1.69717, -19.0612, 0.964854, -9.14937, 1.60809, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade032" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(209.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.32511, 0, -2.32757, -7.21717, 3.3754, -15.0358, 1.99506, -7.21717, 3.32511, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade033" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(216.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.29637, 0, -2.30746, -4.98882, -0.639662, -10.3934, 1.97782, -4.98882, 3.29637, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade034" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(222.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.82072, 0, -1.27451, -8.87287, -3.05381, -18.4851, 1.09243, -8.87287, 1.82072, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade035" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(229, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.68709, 0, -1.18096, -5.28611, 1.87605, -11.0127, 1.01225, -5.28611, 1.68709, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade036" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(235.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.76553, 0, -1.93587, -15.8, 6.04419, -32.9166, 1.65932, -15.8, 2.76553, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade037" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(241.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.18971, 0, -1.5328, -13.8366, 2.02473, -28.8262, 1.31383, -13.8366, 2.18971, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade038" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(248.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.36508, 0, -2.35556, -9.85676, 3.61073, -20.5349, 2.01905, -9.85676, 3.36508, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade039" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(254.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.07899, 0, -1.45529, -10.3922, 5.69435, -21.6505, 1.24739, -10.3922, 2.07899, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade040" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(261, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.83683, 0, -1.98578, -11.6944, -4.76295, -24.3634, 1.7021, -11.6944, 2.83683, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade041" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(267.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.08815, 0, -2.16171, -14.7362, 4.62507, -30.7004, 1.85289, -14.7362, 3.08815, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade042" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(273.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.08273, 0, -2.15791, -16.5538, -4.07239, -34.4871, 1.84964, -16.5538, 3.08273, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade043" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(280.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.56563, 0, -1.09594, -15.0923, 8.93097, -31.4423, 0.93938, -15.0923, 1.56563, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade044" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(286.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.93879, 0, -2.05715, -8.77471, -5.01211, -18.2806, 1.76327, -8.77471, 2.93879, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade045" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(293, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.08687, 0, -1.46081, -10.9471, 6.5604, -22.8065, 1.25212, -10.9471, 2.08687, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade046" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(299.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.38224, 0, -1.66757, -13.8326, 5.16912, -28.818, 1.42934, -13.8326, 2.38224, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade047" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(305.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.16935, 0, -1.51854, -11.0528, 4.9236, -23.0266, 1.30161, -11.0528, 2.16935, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade048" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(312.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.99387, 0, -2.09571, -9.22115, -0.329931, -19.2107, 1.79632, -9.22115, 2.99387, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade049" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(318.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.55533, 0, -1.08873, -11.3879, -1.58592, -23.7248, 0.933199, -11.3879, 1.55533, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade050" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(325, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.91037, 0, -2.03726, -7.77404, 1.334, -16.1959, 1.74622, -7.77404, 2.91037, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade051" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(331.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.50568, 0, -1.05398, -7.44083, 1.5947, -15.5017, 0.903411, -7.44083, 1.50568, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade052" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(337.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.09546, 0, -1.46682, -9.31842, -3.52682, -19.4134, 1.25727, -9.31842, 2.09546, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade053" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(344.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.39054, 0, -1.67338, -9.00587, 5.03023, -18.7622, 1.43432, -9.00587, 2.39054, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade054" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(350.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.17633, 0, -1.52343, -13.2669, 2.85711, -27.6394, 1.3058, -13.2669, 2.17633, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade055" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(357, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.72018, 0, -1.90413, -16.2905, 0.369267, -33.9385, 1.63211, -16.2905, 2.72018, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade056" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(363.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.55589, 0, -1.78912, -12.1254, 4.67866, -25.2613, 1.53353, -12.1254, 2.55589, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade057" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(369.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.32033, 0, -2.32423, -14.6744, 4.65594, -30.5717, 1.9922, -14.6744, 3.32033, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade058" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(376.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.49308, 0, -2.44516, -9.24761, 3.49467, -19.2659, 2.09585, -9.24761, 3.49308, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade059" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(382.6, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.04112, 0, -2.12879, -13.1168, -3.76802, -27.3267, 1.82467, -13.1168, 3.04112, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade060" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(389, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.84621, 0, -1.29235, -16.1135, 0.484974, -33.5699, 1.10773, -16.1135, 1.84621, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade061" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(395.4, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-3.07887, 0, -2.15521, -15.1478, 5.25891, -31.5578, 1.84732, -15.1478, 3.07887, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade062" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(401.8, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-2.46964, 0, -1.72874, -9.11395, 3.49344, -18.9874, 1.48178, -9.11395, 2.46964, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Blade063" type="Polygon2D" parent="Grass"]
+material = SubResource("ShaderMaterial_8mn7n")
+position = Vector2(408.2, 0)
+antialiased = true
+texture = SubResource("GradientTexture2D_f4e2v")
+polygon = PackedVector2Array(-1.75756, 0, -1.23029, -8.22164, -4.48406, -17.1284, 1.05454, -8.22164, 1.75756, 0)
+uv = PackedVector2Array(0, 64, 9.6, 33.28, 32, 0, 54.4, 33.28, 64, 64)
+
+[node name="Ferns" type="Node2D" parent="."]
+
+[node name="Stem" type="Line2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(38, 0, 43, -21.1708, 53, -35.2846)
+width = 1.2
+default_color = Color(0.262745, 0.643137, 0.545098, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Frond" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(40, -5.88077, 20.2, -15.8808, 26.14, -6.88077, 40, -2.88077)
+
+[node name="Frond2" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(40, -5.88077, 59.8, -15.8808, 53.86, -6.88077, 40, -2.88077)
+
+[node name="Frond3" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(42, -11.7615, 25.5, -21.7615, 30.45, -12.7615, 42, -8.76155)
+
+[node name="Frond4" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(42, -11.7615, 58.5, -21.7615, 53.55, -12.7615, 42, -8.76155)
+
+[node name="Frond5" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(44, -17.6423, 30.8, -27.6423, 34.76, -18.6423, 44, -14.6423)
+
+[node name="Frond6" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(44, -17.6423, 57.2, -27.6423, 53.24, -18.6423, 44, -14.6423)
+
+[node name="Frond7" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(46, -23.5231, 36.1, -33.5231, 39.07, -24.5231, 46, -20.5231)
+
+[node name="Frond8" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(46, -23.5231, 55.9, -33.5231, 52.93, -24.5231, 46, -20.5231)
+
+[node name="Frond9" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(48, -29.4039, 41.4, -39.4039, 43.38, -30.4039, 48, -26.4039)
+
+[node name="Frond10" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(48, -29.4039, 54.6, -39.4039, 52.62, -30.4039, 48, -26.4039)
+
+[node name="Stem2" type="Line2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(144, 0, 149, -32.1924, 159, -53.6541)
+width = 1.2
+default_color = Color(0.262745, 0.643137, 0.545098, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Frond11" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(146, -8.94235, 126.2, -18.9423, 132.14, -9.94235, 146, -5.94235)
+
+[node name="Frond12" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(146, -8.94235, 165.8, -18.9423, 159.86, -9.94235, 146, -5.94235)
+
+[node name="Frond13" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(148, -17.8847, 131.5, -27.8847, 136.45, -18.8847, 148, -14.8847)
+
+[node name="Frond14" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(148, -17.8847, 164.5, -27.8847, 159.55, -18.8847, 148, -14.8847)
+
+[node name="Frond15" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(150, -26.827, 136.8, -36.827, 140.76, -27.827, 150, -23.827)
+
+[node name="Frond16" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(150, -26.827, 163.2, -36.827, 159.24, -27.827, 150, -23.827)
+
+[node name="Frond17" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(152, -35.7694, 142.1, -45.7694, 145.07, -36.7694, 152, -32.7694)
+
+[node name="Frond18" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(152, -35.7694, 161.9, -45.7694, 158.93, -36.7694, 152, -32.7694)
+
+[node name="Frond19" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(154, -44.7117, 147.4, -54.7117, 149.38, -45.7117, 154, -41.7117)
+
+[node name="Frond20" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(154, -44.7117, 160.6, -54.7117, 158.62, -45.7117, 154, -41.7117)
+
+[node name="Stem3" type="Line2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(250, 0, 255, -27.6086, 265, -46.0144)
+width = 1.2
+default_color = Color(0.262745, 0.643137, 0.545098, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Frond21" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(252, -7.66906, 232.2, -17.6691, 238.14, -8.66906, 252, -4.66906)
+
+[node name="Frond22" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(252, -7.66906, 271.8, -17.6691, 265.86, -8.66906, 252, -4.66906)
+
+[node name="Frond23" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(254, -15.3381, 237.5, -25.3381, 242.45, -16.3381, 254, -12.3381)
+
+[node name="Frond24" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(254, -15.3381, 270.5, -25.3381, 265.55, -16.3381, 254, -12.3381)
+
+[node name="Frond25" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(256, -23.0072, 242.8, -33.0072, 246.76, -24.0072, 256, -20.0072)
+
+[node name="Frond26" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(256, -23.0072, 269.2, -33.0072, 265.24, -24.0072, 256, -20.0072)
+
+[node name="Frond27" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(258, -30.6763, 248.1, -40.6763, 251.07, -31.6763, 258, -27.6763)
+
+[node name="Frond28" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(258, -30.6763, 267.9, -40.6763, 264.93, -31.6763, 258, -27.6763)
+
+[node name="Frond29" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(260, -38.3453, 253.4, -48.3453, 255.38, -39.3453, 260, -35.3453)
+
+[node name="Frond30" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(260, -38.3453, 266.6, -48.3453, 264.62, -39.3453, 260, -35.3453)
+
+[node name="Stem4" type="Line2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(356, 0, 361, -30.9956, 371, -51.6593)
+width = 1.2
+default_color = Color(0.262745, 0.643137, 0.545098, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Frond31" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(358, -8.60988, 338.2, -18.6099, 344.14, -9.60988, 358, -5.60988)
+
+[node name="Frond32" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(358, -8.60988, 377.8, -18.6099, 371.86, -9.60988, 358, -5.60988)
+
+[node name="Frond33" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(360, -17.2198, 343.5, -27.2198, 348.45, -18.2198, 360, -14.2198)
+
+[node name="Frond34" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(360, -17.2198, 376.5, -27.2198, 371.55, -18.2198, 360, -14.2198)
+
+[node name="Frond35" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(362, -25.8296, 348.8, -35.8296, 352.76, -26.8296, 362, -22.8296)
+
+[node name="Frond36" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(362, -25.8296, 375.2, -35.8296, 371.24, -26.8296, 362, -22.8296)
+
+[node name="Frond37" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(364, -34.4395, 354.1, -44.4395, 357.07, -35.4395, 364, -31.4395)
+
+[node name="Frond38" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(364, -34.4395, 373.9, -44.4395, 370.93, -35.4395, 364, -31.4395)
+
+[node name="Frond39" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(366, -43.0494, 359.4, -53.0494, 361.38, -44.0494, 366, -40.0494)
+
+[node name="Frond40" type="Polygon2D" parent="Ferns"]
+material = SubResource("CanvasItemMaterial_32dpv")
+color = Color(0.137255, 0.372549, 0.32549, 1)
+antialiased = true
+polygon = PackedVector2Array(366, -43.0494, 372.6, -53.0494, 370.62, -44.0494, 366, -40.0494)
+
+[node name="HangingRoots" type="Node2D" parent="."]
+
+[node name="Root0" type="Line2D" parent="HangingRoots"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(45.1832, 12, 37.1832, 31.1065, 50.1832, 62.2131, 42.1832, 76.2131)
+width = 2.5
+width_curve = SubResource("Curve_6crcj")
+default_color = Color(0.137255, 0.356863, 0.333333, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Dew0" type="Sprite2D" parent="HangingRoots"]
+modulate = Color(0.24, 0.93, 0.65, 0.8)
+material = SubResource("ShaderMaterial_58qwh")
+position = Vector2(42.1832, 76.2131)
+scale = Vector2(0.125, 0.203125)
+texture = SubResource("GradientTexture2D_q5w5u")
+
+[node name="Root1" type="Line2D" parent="HangingRoots"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(195.459, 12, 187.459, 32.6102, 200.459, 65.2205, 192.459, 79.2205)
+width = 2.5
+width_curve = SubResource("Curve_xfue6")
+default_color = Color(0.137255, 0.356863, 0.333333, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Root2" type="Line2D" parent="HangingRoots"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(311.581, 12, 303.581, 26.8863, 316.581, 53.7726, 308.581, 67.7726)
+width = 2.5
+width_curve = SubResource("Curve_uhw38")
+default_color = Color(0.137255, 0.356863, 0.333333, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Root3" type="Line2D" parent="HangingRoots"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(84.2066, 12, 76.2066, 44.5343, 89.2066, 89.0685, 81.2066, 103.069)
+width = 2.5
+width_curve = SubResource("Curve_2cqw3")
+default_color = Color(0.137255, 0.356863, 0.333333, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Dew3" type="Sprite2D" parent="HangingRoots"]
+modulate = Color(0.24, 0.93, 0.65, 0.8)
+material = SubResource("ShaderMaterial_58qwh")
+position = Vector2(81.2066, 103.069)
+scale = Vector2(0.125, 0.203125)
+texture = SubResource("GradientTexture2D_q5w5u")
+
+[node name="Root4" type="Line2D" parent="HangingRoots"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(94.1587, 12, 86.1587, 40.229, 99.1587, 80.458, 91.1587, 94.458)
+width = 2.5
+width_curve = SubResource("Curve_xl358")
+default_color = Color(0.137255, 0.356863, 0.333333, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Root5" type="Line2D" parent="HangingRoots"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(290.435, 12, 282.435, 52.0322, 295.435, 104.064, 287.435, 118.064)
+width = 2.5
+width_curve = SubResource("Curve_ijjl6")
+default_color = Color(0.137255, 0.356863, 0.333333, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Root6" type="Line2D" parent="HangingRoots"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(331.846, 12, 323.846, 31.085, 336.846, 62.1701, 328.846, 76.1701)
+width = 2.5
+width_curve = SubResource("Curve_ofrkl")
+default_color = Color(0.137255, 0.356863, 0.333333, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Dew6" type="Sprite2D" parent="HangingRoots"]
+modulate = Color(0.24, 0.93, 0.65, 0.8)
+material = SubResource("ShaderMaterial_58qwh")
+position = Vector2(328.846, 76.1701)
+scale = Vector2(0.125, 0.203125)
+texture = SubResource("GradientTexture2D_q5w5u")
+
+[node name="Root7" type="Line2D" parent="HangingRoots"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(117.785, 12, 109.785, 33.0578, 122.785, 66.1155, 114.785, 80.1155)
+width = 2.5
+width_curve = SubResource("Curve_ns0vx")
+default_color = Color(0.137255, 0.356863, 0.333333, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Root8" type="Line2D" parent="HangingRoots"]
+material = SubResource("CanvasItemMaterial_32dpv")
+points = PackedVector2Array(270.299, 12, 262.299, 48.0735, 275.299, 96.1469, 267.299, 110.147)
+width = 2.5
+width_curve = SubResource("Curve_cfqa5")
+default_color = Color(0.137255, 0.356863, 0.333333, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true

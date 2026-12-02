@@ -1,0 +1,178 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/camera_2d.gd" id="2_camera"]
+
+[sub_resource type="CapsuleShape2D" id="Capsule"]
+radius = 9.0
+height = 30.0
+
+[sub_resource type="CanvasItemMaterial" id="Unlit"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="Additive"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="RadialGradient"]
+offsets = PackedFloat32Array(0, 0.18, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0.17, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Radial"]
+gradient = SubResource("RadialGradient")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Curve" id="TrailWidth"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="TrailGradient"]
+colors = PackedColorArray(0.15, 0.6, 1.1, 0, 0.6, 1.6, 2, 0.7)
+
+[sub_resource type="Gradient" id="DustGradient"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(0.3, 1.2, 1.4, 0, 0.3, 1.2, 1.4, 0.7, 0.1, 0.6, 0.7, 0.4, 0.1, 0.6, 0.7, 0)
+
+[sub_resource type="GradientTexture1D" id="DustRamp"]
+gradient = SubResource("DustGradient")
+use_hdr = true
+
+[sub_resource type="ParticleProcessMaterial" id="DustProcess"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(9, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 78.0
+initial_velocity_min = 35.0
+initial_velocity_max = 90.0
+gravity = Vector3(0, 150, 0)
+scale_min = 0.035
+scale_max = 0.085
+color_ramp = SubResource("DustRamp")
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 3
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 4.0
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Capsule")
+
+[node name="Visual" type="Node2D" parent="."]
+position = Vector2(0, 15)
+modulate = Color(1.7, 1.7, 1.7, 1)
+
+[node name="Facing" type="Node2D" parent="Visual"]
+
+[node name="Aura" type="Sprite2D" parent="Visual/Facing"]
+position = Vector2(0, -17)
+scale = Vector2(1.4, 1.7)
+modulate = Color(0.15, 0.55, 0.75, 0.23)
+material = SubResource("Additive")
+texture = SubResource("Radial")
+
+[node name="EarLeft" type="Polygon2D" parent="Visual/Facing"]
+material = SubResource("Unlit")
+polygon = PackedVector2Array(-7, -24, -14, -44, -8, -40, -2, -26)
+color = Color(0.55, 0.9, 1, 1)
+antialiased = true
+
+[node name="EarRight" type="Polygon2D" parent="Visual/Facing"]
+material = SubResource("Unlit")
+polygon = PackedVector2Array(1, -26, 9, -43, 10, -35, 7, -23)
+color = Color(0.6, 0.95, 1, 1)
+antialiased = true
+
+[node name="Body" type="Polygon2D" parent="Visual/Facing"]
+material = SubResource("Unlit")
+polygon = PackedVector2Array(-5, -30, 4, -30, 9, -25, 10, -17, 6, -5, 3, 0, -2, -5, -6, 0, -9, -13, -10, -22)
+color = Color(0.68, 0.96, 1, 1)
+antialiased = true
+
+[node name="EyeLeft" type="Polygon2D" parent="Visual/Facing"]
+material = SubResource("Unlit")
+polygon = PackedVector2Array(-4, -23, -2, -23, -2, -19, -4, -19)
+color = Color(0.01, 0.09, 0.15, 1)
+
+[node name="EyeRight" type="Polygon2D" parent="Visual/Facing"]
+material = SubResource("Unlit")
+polygon = PackedVector2Array(4, -23, 6, -23, 6, -19, 4, -19)
+color = Color(0.01, 0.09, 0.15, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+texture = SubResource("Radial")
+texture_scale = 5.0
+color = Color(0.24, 0.8, 0.95, 1)
+energy = 0.7
+
+[node name="Trail" type="Line2D" parent="."]
+z_index = -1
+material = SubResource("Additive")
+width = 9.0
+width_curve = SubResource("TrailWidth")
+gradient = SubResource("TrailGradient")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Effects" type="Node2D" parent="."]
+z_index = -1
+
+[node name="LandingDust" type="GPUParticles2D" parent="."]
+position = Vector2(0, 15)
+material = SubResource("Additive")
+emitting = false
+amount = 18
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+local_coords = false
+visibility_rect = Rect2(-120, -100, 240, 170)
+process_material = SubResource("DustProcess")
+texture = SubResource("Radial")
+
+[node name="WallLeft" type="RayCast2D" parent="."]
+position = Vector2(0, -2)
+target_position = Vector2(-14, 0)
+collision_mask = 1
+
+[node name="WallRight" type="RayCast2D" parent="."]
+position = Vector2(0, -2)
+target_position = Vector2(14, 0)
+collision_mask = 1
+
+[node name="BashAim" type="Node2D" parent="."]
+visible = false
+z_index = 10
+
+[node name="Shaft" type="Line2D" parent="BashAim"]
+material = SubResource("Additive")
+points = PackedVector2Array(22, 0, 61, 0)
+width = 2.5
+default_color = Color(0.5, 1.6, 2, 0.9)
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Head" type="Polygon2D" parent="BashAim"]
+material = SubResource("Additive")
+polygon = PackedVector2Array(72, 0, 56, -8, 60, 0, 56, 8)
+color = Color(0.8, 1.8, 2.3, 1)
+antialiased = true
+
+[node name="TargetRing" type="Line2D" parent="BashAim"]
+material = SubResource("Additive")
+width = 1.5
+default_color = Color(0.8, 1.6, 1.4, 0.65)
+antialiased = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("2_camera")
