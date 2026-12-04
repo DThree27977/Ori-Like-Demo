@@ -134,6 +134,9 @@ func run_tests() -> void:
 	await step(2)
 	check(player.state == Controller.State.DASH and not player.dash_available, "air dash entered and consumed")
 	check(player.get_node("Effects").get_child_count() > 0, "dash spawns afterimages")
+	# Keep the second-dash assertion above all test geometry. Otherwise the
+	# actor can legitimately land and refill during the waiting frames.
+	player.position.y -= 700.0
 	key(&"dash", false)
 	await step(16)
 	key(&"dash", true)

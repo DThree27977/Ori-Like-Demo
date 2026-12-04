@@ -73,6 +73,7 @@ static var _time_scale_owner: Node = null
 @export var death_y: float = 1150.0
 @export var allow_debug_respawn: bool = true
 
+@onready var _audio: Node = get_node("/root/AudioManager")
 @onready var visual: Node2D = $Visual
 @onready var facing_visual: Node2D = $Visual/Facing
 @onready var trail: Line2D = $Trail
@@ -85,6 +86,7 @@ static var _time_scale_owner: Node = null
 @onready var camera = $Camera2D
 
 var state: State = State.NORMAL
+var controls_locked: bool = false
 var spawn_point := Vector2.ZERO
 var facing: float = 1.0
 var air_jumps_left: int = 1
@@ -113,8 +115,10 @@ var _trail_points: Array[Vector2] = []
 var _trail_times: Array[float] = []
 var _trail_clock: float = 0.0
 var _trail_sample_time: float = 0.0
+var _trail_curve := Curve2D.new()
 
 func _ready() -> void:
+	add_to_group("player")
 	spawn_point = global_position
 	_refill_air_abilities()
 	visual.modulate = Color(emission_energy, emission_energy, emission_energy, 1.0)
@@ -124,8 +128,11 @@ func _ready() -> void:
 	effects.global_transform = Transform2D.IDENTITY
 	target_ring.points = _circle_points(20.0)
 	aim_arrow.hide()
+	get_node("/root/GameManager").register_player(self)
 
 func _input(event: InputEvent) -> void:
+	if controls_locked:
+		return
 	# Latch input edges; short taps between physics ticks are preserved.
 	if event.is_action_pressed("jump"):
 		_jump_requested = true
@@ -147,11 +154,13 @@ func _input(event: InputEvent) -> void:
 				_aim_uses_mouse = false
 	if allow_debug_respawn and event is InputEventKey:
 		if event.pressed and not event.echo and event.physical_keycode == KEY_R:
-			respawn()
+			get_node("/root/GameManager").request_death(self)
 
 func _physics_process(delta: float) -> void:
+	if controls_locked:
+		return
 	if global_position.y > death_y:
-		respawn()
+		get_node("/root/GameManager").request_death(self)
 		return
 	_dash_cooldown = maxf(0.0, _dash_cooldown - delta)
 	_wall_lock = maxf(0.0, _wall_lock - delta)
@@ -201,6 +210,13 @@ func _physics_process(delta: float) -> void:
 				break
 	if not was_on_floor and is_on_floor():
 		_on_landed(impact_speed)
+	for index in range(get_slide_collision_count()):
+		var hit := get_slide_collision(index)
+		var surface := hit.get_collider()
+		if hit.get_normal().y < -0.65 and surface.has_method("on_player_stood"):
+			if surface.on_player_stood(self, impact_speed):
+				_cut_requested = false
+				return
 	if state == State.NORMAL and is_on_floor() and _jump_buffer > 0.0:
 		_ground_jump()
 	_cut_requested = false
@@ -249,6 +265,7 @@ func _start_jump(speed: float, kind: StringName) -> void:
 	_jump_cut_armed = true
 	_squash(jump_stretch)
 	jumped.emit(kind)
+	_audio.play_jump(kind == &"double")
 
 func _wall_jump(normal: float) -> void:
 	velocity.x = normal * wall_jump_horizontal_speed
@@ -268,6 +285,7 @@ func _wall_normal() -> float:
 	return 0.0
 
 func _begin_dash() -> void:
+	_audio.play_dash()
 	state = State.DASH
 	dash_available = false
 	_dash_cooldown = dash_cooldown
@@ -342,6 +360,7 @@ func _begin_bash(target: Node2D) -> bool:
 	bash_direction = Vector2(facing, 0.0)
 	_update_aim()
 	aim_arrow.show()
+	_audio.start_bash_charge()
 	return true
 
 func _bash_target_valid() -> bool:
@@ -360,6 +379,7 @@ func _update_aim() -> void:
 		target_ring.scale = Vector2.ONE * (1.0 + sin(seconds * 6.0) * 0.07)
 
 func _launch_bash() -> void:
+	_audio.play_bash_release()
 	_update_aim()
 	var target := _bash_target
 	_restore_time_scale()
@@ -397,6 +417,7 @@ func cancel_bash() -> void:
 
 func _restore_time_scale() -> void:
 	if _time_scale_owner == self:
+		_audio.stop_bash_charge()
 		Engine.time_scale = _time_scale_before_bash
 		_time_scale_owner = null
 
@@ -421,6 +442,7 @@ func _on_landed(impact: float) -> void:
 	_refill_air_abilities()
 	_jump_cut_armed = false
 	landed.emit(impact)
+	_audio.play_land(impact)
 	if impact >= landing_dust_min_speed:
 		_squash(land_squash)
 		dust.restart()
@@ -445,28 +467,33 @@ func _squash(target_scale: Vector2) -> void:
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _update_trail(delta: float) -> void:
+	var dirty := false
 	_trail_clock += delta
 	_trail_sample_time -= delta
 	if _trail_sample_time <= 0.0:
 		_trail_sample_time = trail_sample_interval
 		_trail_points.append(global_position + Vector2(0.0, 3.0))
 		_trail_times.append(_trail_clock)
+		dirty = true
 	while not _trail_times.is_empty():
 		if _trail_clock - _trail_times[0] <= trail_lifetime and _trail_points.size() <= trail_max_points:
 			break
 		_trail_times.pop_front()
+		dirty = true
 		_trail_points.pop_front()
 	if _trail_points.size() < 2:
 		trail.clear_points()
 		return
-	var curve := Curve2D.new()
-	curve.bake_interval = 3.0
+	if not dirty:
+		return
+	_trail_curve.clear_points()
+	_trail_curve.bake_interval = 3.0
 	for i in range(_trail_points.size()):
 		var previous := _trail_points[maxi(i - 1, 0)]
 		var following := _trail_points[mini(i + 1, _trail_points.size() - 1)]
 		var tangent := (following - previous) / 6.0
-		curve.add_point(_trail_points[i], -tangent, tangent)
-	trail.points = curve.get_baked_points()
+		_trail_curve.add_point(_trail_points[i], -tangent, tangent)
+	trail.points = _trail_curve.get_baked_points()
 
 func _spawn_afterimage() -> void:
 	var ghost := visual.duplicate() as Node2D
@@ -519,3 +546,25 @@ func respawn() -> void:
 		_squash_tween.kill()
 	visual.scale = Vector2.ONE
 	camera.snap_to_target()
+
+func set_controls_locked(locked: bool) -> void:
+	controls_locked = locked
+	if locked:
+		cancel_bash()
+		_clear_movement_requests()
+		velocity = Vector2.ZERO
+
+func bounce(speed: float) -> void:
+	cancel_bash()
+	state = State.NORMAL
+	_refill_air_abilities()
+	_dash_cooldown = 0.0
+	_coyote = 0.0
+	_jump_buffer = 0.0
+	_jump_cut_armed = false
+	velocity.y = -absf(speed)
+	_squash(jump_stretch)
+
+func restore_at_shrine() -> void:
+	_refill_air_abilities()
+	_dash_cooldown = 0.0

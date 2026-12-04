@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/modular_level.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/water_surface.tscn" id="2"]
+
+[node name="WaterShowcase" instance=ExtResource("1")]
+
+[node name="DreamWater" parent="." instance=ExtResource("2")]
+position = Vector2(0, 645)
+size = Vector2(1040, 300)

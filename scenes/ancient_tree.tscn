@@ -1,0 +1,276 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/ancient_tree.gd" id="1_cvqrj"]
+[ext_resource type="Shader" path="res://shaders/finish_wave.gdshader" id="2_ypqg5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g5l14"]
+size = Vector2(130, 130)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_08fpb"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e16gs"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_acsx2"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6k42a"]
+gradient = SubResource("Gradient_acsx2")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jh1qr"]
+shader = ExtResource("2_ypqg5")
+shader_parameter/progress = null
+shader_parameter/origin = null
+shader_parameter/aspect = null
+
+[sub_resource type="Gradient" id="Gradient_0hyk1"]
+colors = PackedColorArray(1.4, 0.9, 1, 1, 1.4, 0.9, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w2o0j"]
+gradient = SubResource("Gradient_0hyk1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bjdiq"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(700, 25, 0)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0.3, 1, 0)
+spread = 35.0
+initial_velocity_min = 90.0
+initial_velocity_max = 170.0
+angular_velocity_min = -90.0
+angular_velocity_max = 90.0
+gravity = Vector3(0, 18, 0)
+scale_min = 0.06
+scale_max = 0.12
+color_ramp = SubResource("GradientTexture1D_w2o0j")
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kmaxb"]
+gradient = SubResource("Gradient_acsx2")
+width = 48
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="AncientTree" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_cvqrj")
+celebration_seconds = 2.8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -45)
+shape = SubResource("RectangleShape2D_g5l14")
+
+[node name="Trunk" type="Line2D" parent="."]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(0, 0, -15, -80, 12, -180, 0, -260)
+width = 32.0
+default_color = Color(0.15, 0.35, 0.3, 1)
+antialiased = true
+
+[node name="Branch0" type="Line2D" parent="."]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(0, -80, -55, -145, -100, -185)
+default_color = Color(0.2, 0.5, 0.4, 1)
+antialiased = true
+
+[node name="Branch1" type="Line2D" parent="."]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(0, -102, 65, -167, 108, -205)
+width = 9.2
+default_color = Color(0.2, 0.5, 0.4, 1)
+antialiased = true
+
+[node name="Branch2" type="Line2D" parent="."]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(0, -124, -75, -189, -116, -225)
+width = 8.4
+default_color = Color(0.2, 0.5, 0.4, 1)
+antialiased = true
+
+[node name="Branch3" type="Line2D" parent="."]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(0, -146, 85, -211, 124, -245)
+width = 7.6
+default_color = Color(0.2, 0.5, 0.4, 1)
+antialiased = true
+
+[node name="Branch4" type="Line2D" parent="."]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(0, -168, -95, -233, -132, -265)
+width = 6.8
+default_color = Color(0.2, 0.5, 0.4, 1)
+antialiased = true
+
+[node name="Branch5" type="Line2D" parent="."]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(0, -190, 105, -255, 140, -285)
+width = 6.0
+default_color = Color(0.2, 0.5, 0.4, 1)
+antialiased = true
+
+[node name="Branch6" type="Line2D" parent="."]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(0, -212, -115, -277, -148, -305)
+width = 5.2
+default_color = Color(0.2, 0.5, 0.4, 1)
+antialiased = true
+
+[node name="Crown" type="Node2D" parent="."]
+modulate = Color(0.15, 0.22, 0.2, 1)
+
+[node name="Canopy0" type="Sprite2D" parent="Crown"]
+modulate = Color(0.15, 0.45, 0.33, 0.24)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(110, -255)
+scale = Vector2(1.40625, 1.13281)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Leaves0" type="Polygon2D" parent="Crown"]
+material = SubResource("CanvasItemMaterial_08fpb")
+position = Vector2(110, -255)
+color = Color(0.2, 0.7, 0.45, 0.55)
+polygon = PackedVector2Array(48, 0, 36.7701, 30.8538, 8.33511, 47.2708, -24, 41.5692, -45.1052, 16.417, -45.1052, -16.417, -24, -41.5692, 8.33511, -47.2708, 36.7701, -30.8538, 48, 8.39259e-06)
+
+[node name="Canopy1" type="Sprite2D" parent="Crown"]
+modulate = Color(0.15, 0.45, 0.33, 0.24)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(-81.1133, -211.095)
+scale = Vector2(1.40625, 1.13281)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Leaves1" type="Polygon2D" parent="Crown"]
+material = SubResource("CanvasItemMaterial_08fpb")
+position = Vector2(-81.1133, -211.095)
+color = Color(0.2, 0.7, 0.45, 0.55)
+polygon = PackedVector2Array(48, 0, 36.7701, 30.8538, 8.33511, 47.2708, -24, 41.5692, -45.1052, 16.417, -45.1052, -16.417, -24, -41.5692, 8.33511, -47.2708, 36.7701, -30.8538, 48, 8.39259e-06)
+
+[node name="Canopy2" type="Sprite2D" parent="Crown"]
+modulate = Color(0.15, 0.45, 0.33, 0.24)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(9.62489, -319.751)
+scale = Vector2(1.40625, 1.13281)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Leaves2" type="Polygon2D" parent="Crown"]
+material = SubResource("CanvasItemMaterial_08fpb")
+position = Vector2(9.62489, -319.751)
+color = Color(0.2, 0.7, 0.45, 0.55)
+polygon = PackedVector2Array(48, 0, 36.7701, 30.8538, 8.33511, 47.2708, -24, 41.5692, -45.1052, 16.417, -45.1052, -16.417, -24, -41.5692, 8.33511, -47.2708, 36.7701, -30.8538, 48, 8.39259e-06)
+
+[node name="Canopy3" type="Sprite2D" parent="Crown"]
+modulate = Color(0.15, 0.45, 0.33, 0.24)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(66.9186, -203.412)
+scale = Vector2(1.40625, 1.13281)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Leaves3" type="Polygon2D" parent="Crown"]
+material = SubResource("CanvasItemMaterial_08fpb")
+position = Vector2(66.9186, -203.412)
+color = Color(0.2, 0.7, 0.45, 0.55)
+polygon = PackedVector2Array(48, 0, 36.7701, 30.8538, 8.33511, 47.2708, -24, 41.5692, -45.1052, 16.417, -45.1052, -16.417, -24, -41.5692, 8.33511, -47.2708, 36.7701, -30.8538, 48, 8.39259e-06)
+
+[node name="Canopy4" type="Sprite2D" parent="Crown"]
+modulate = Color(0.15, 0.45, 0.33, 0.24)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(-108.316, -266.331)
+scale = Vector2(1.40625, 1.13281)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Leaves4" type="Polygon2D" parent="Crown"]
+material = SubResource("CanvasItemMaterial_08fpb")
+position = Vector2(-108.316, -266.331)
+color = Color(0.2, 0.7, 0.45, 0.55)
+polygon = PackedVector2Array(48, 0, 36.7701, 30.8538, 8.33511, 47.2708, -24, 41.5692, -45.1052, 16.417, -45.1052, -16.417, -24, -41.5692, 8.33511, -47.2708, 36.7701, -30.8538, 48, 8.39259e-06)
+
+[node name="Canopy5" type="Sprite2D" parent="Crown"]
+modulate = Color(0.15, 0.45, 0.33, 0.24)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(92.8239, -289.877)
+scale = Vector2(1.40625, 1.13281)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Leaves5" type="Polygon2D" parent="Crown"]
+material = SubResource("CanvasItemMaterial_08fpb")
+position = Vector2(92.8239, -289.877)
+color = Color(0.2, 0.7, 0.45, 0.55)
+polygon = PackedVector2Array(48, 0, 36.7701, 30.8538, 8.33511, 47.2708, -24, 41.5692, -45.1052, 16.417, -45.1052, -16.417, -24, -41.5692, 8.33511, -47.2708, 36.7701, -30.8538, 48, 8.39259e-06)
+
+[node name="Canopy6" type="Sprite2D" parent="Crown"]
+modulate = Color(0.15, 0.45, 0.33, 0.24)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(-28.5799, -192.232)
+scale = Vector2(1.40625, 1.13281)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Leaves6" type="Polygon2D" parent="Crown"]
+material = SubResource("CanvasItemMaterial_08fpb")
+position = Vector2(-28.5799, -192.232)
+color = Color(0.2, 0.7, 0.45, 0.55)
+polygon = PackedVector2Array(48, 0, 36.7701, 30.8538, 8.33511, 47.2708, -24, 41.5692, -45.1052, 16.417, -45.1052, -16.417, -24, -41.5692, 8.33511, -47.2708, 36.7701, -30.8538, 48, 8.39259e-06)
+
+[node name="Canopy7" type="Sprite2D" parent="Crown"]
+modulate = Color(0.15, 0.45, 0.33, 0.24)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(-50.6746, -312.692)
+scale = Vector2(1.40625, 1.13281)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Leaves7" type="Polygon2D" parent="Crown"]
+material = SubResource("CanvasItemMaterial_08fpb")
+position = Vector2(-50.6746, -312.692)
+color = Color(0.2, 0.7, 0.45, 0.55)
+polygon = PackedVector2Array(48, 0, 36.7701, 30.8538, 8.33511, 47.2708, -24, 41.5692, -45.1052, 16.417, -45.1052, -16.417, -24, -41.5692, 8.33511, -47.2708, 36.7701, -30.8538, 48, 8.39259e-06)
+
+[node name="Canopy8" type="Sprite2D" parent="Crown"]
+modulate = Color(0.15, 0.45, 0.33, 0.24)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(103.314, -232.685)
+scale = Vector2(1.40625, 1.13281)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Leaves8" type="Polygon2D" parent="Crown"]
+material = SubResource("CanvasItemMaterial_08fpb")
+position = Vector2(103.314, -232.685)
+color = Color(0.2, 0.7, 0.45, 0.55)
+polygon = PackedVector2Array(48, 0, 36.7701, 30.8538, 8.33511, 47.2708, -24, 41.5692, -45.1052, 16.417, -45.1052, -16.417, -24, -41.5692, 8.33511, -47.2708, 36.7701, -30.8538, 48, 8.39259e-06)
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -200)
+color = Color(0.6, 1, 0.7, 1)
+energy = 0.3
+texture = SubResource("GradientTexture2D_6k42a")
+texture_scale = 2.5
+
+[node name="Celebration" type="CanvasLayer" parent="."]
+layer = 60
+
+[node name="Wave" type="ColorRect" parent="Celebration"]
+material = SubResource("ShaderMaterial_jh1qr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Petals" type="GPUParticles2D" parent="Celebration"]
+material = SubResource("CanvasItemMaterial_e16gs")
+emitting = false
+amount = 180
+process_material = SubResource("ParticleProcessMaterial_bjdiq")
+texture = SubResource("GradientTexture2D_kmaxb")
+lifetime = 6.0
+one_shot = true
+explosiveness = 0.45
+visibility_rect = Rect2(-2200, -100, 4400, 2000)

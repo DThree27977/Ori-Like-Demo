@@ -2,6 +2,9 @@
 tools/godot-4.3/
 tools/*.zip
 tools/*.log
+tools/modules-*.png
+tools/water-*.png
+tools/normal-preview.png
 preview.png
 player-*.png
 *.png.import

@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/spirit_shard.gd" id="1_wjueg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4iwg7"]
+size = Vector2(26, 34)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_08fpb"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e16gs"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_acsx2"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6k42a"]
+gradient = SubResource("Gradient_acsx2")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_wvihb"]
+colors = PackedColorArray(0.6, 1.4, 2, 1, 0.6, 1.4, 2, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ew76s"]
+gradient = SubResource("Gradient_wvihb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bqear"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 45.0
+initial_velocity_max = 130.0
+gravity = Vector3(0, 25, 0)
+damping_min = 35.0
+damping_max = 60.0
+scale_min = 0.025
+scale_max = 0.065
+color_ramp = SubResource("GradientTexture1D_ew76s")
+
+[node name="SpiritShard" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_wjueg")
+shard_id = ""
+magnet_radius = 100.0
+magnet_response = 3.0
+collect_radius = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4iwg7")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Crystal" type="Polygon2D" parent="Visual"]
+material = SubResource("CanvasItemMaterial_08fpb")
+color = Color(0.8, 1.6, 2, 1)
+polygon = PackedVector2Array(0, -16, 9, 0, 0, 16, -9, 0)
+
+[node name="Halo" type="Sprite2D" parent="Visual"]
+modulate = Color(0.24, 0.6, 0.75, 0.4)
+material = SubResource("CanvasItemMaterial_e16gs")
+scale = Vector2(0.585938, 0.742188)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(0.3, 0.8, 1, 1)
+energy = 0.45
+texture = SubResource("GradientTexture2D_6k42a")
+texture_scale = 2.5
+
+[node name="Burst" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_e16gs")
+emitting = false
+amount = 32
+process_material = SubResource("ParticleProcessMaterial_bqear")
+texture = SubResource("GradientTexture2D_6k42a")
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-400, -400, 800, 800)

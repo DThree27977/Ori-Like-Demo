@@ -1,0 +1,97 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/bounce_mushroom.gd" id="1_hwlxm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rcdl1"]
+size = Vector2(86, 14)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_08fpb"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e16gs"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_acsx2"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6k42a"]
+gradient = SubResource("Gradient_acsx2")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_mvob4"]
+colors = PackedColorArray(0.5, 1.5, 1, 1, 0.5, 1.5, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1v7kj"]
+gradient = SubResource("Gradient_mvob4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mybhk"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 45.0
+initial_velocity_max = 130.0
+gravity = Vector3(0, 25, 0)
+damping_min = 35.0
+damping_max = 60.0
+scale_min = 0.025
+scale_max = 0.065
+color_ramp = SubResource("GradientTexture1D_1v7kj")
+
+[node name="BounceMushroom" type="StaticBody2D"]
+script = ExtResource("1_hwlxm")
+bounce_speed = 850.0
+retrigger_delay = 0.18
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -27)
+shape = SubResource("RectangleShape2D_rcdl1")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Stem" type="Polygon2D" parent="Visual"]
+material = SubResource("CanvasItemMaterial_08fpb")
+color = Color(0.15, 0.65, 0.6, 1)
+polygon = PackedVector2Array(-9, 0, -5, -30, 5, -30, 9, 0)
+
+[node name="Cap" type="Polygon2D" parent="Visual"]
+material = SubResource("CanvasItemMaterial_08fpb")
+color = Color(0.22, 1.2, 0.85, 1)
+polygon = PackedVector2Array(-48, -24, -34, -40, -12, -48, 12, -48, 34, -40, 48, -24)
+
+[node name="Rim" type="Line2D" parent="Visual"]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(-46, -24, 0, -20, 46, -24)
+width = 3.0
+default_color = Color(0.7, 1.7, 1.2, 1)
+antialiased = true
+
+[node name="Halo" type="Sprite2D" parent="Visual"]
+modulate = Color(0.1, 1.3, 0.65, 0.4)
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(0, -30)
+scale = Vector2(1.40625, 0.625)
+texture = SubResource("GradientTexture2D_6k42a")
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -30)
+color = Color(0.4, 1, 0.7, 1)
+texture = SubResource("GradientTexture2D_6k42a")
+texture_scale = 2.5
+
+[node name="Spores" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_e16gs")
+position = Vector2(0, -35)
+emitting = false
+amount = 32
+process_material = SubResource("ParticleProcessMaterial_mybhk")
+texture = SubResource("GradientTexture2D_6k42a")
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-400, -400, 800, 800)

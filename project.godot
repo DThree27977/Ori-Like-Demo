@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Moonlit • 微光之森"
-run/main_scene="res://scenes/forest.tscn"
+run/main_scene="res://scenes/modular_level.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
+
+[autoload]
+
+AudioManager="*res://scenes/audio_manager.tscn"
+GameManager="*res://scripts/game_manager.gd"
 
 [display]
 

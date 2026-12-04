@@ -1,20 +1,21 @@
 extends Node2D
-## Any Node2D in group "bashable" works. This stationary orb adds visual feedback.
-@export var pulse_speed: float = 2.0
-@export var pulse_amount: float = 0.12
+@export var float_height: float = 8.0
+@export var float_speed: float = 1.4
+var _home := Vector2.ZERO
 var _clock: float = 0.0
-var _flash: Tween
-@onready var _core_scale: Vector2 = $Core.scale
-
-func _process(delta: float) -> void:
+var _tween: Tween
+func _ready() -> void:
+	add_to_group("bashable")
+	_home = position
+func _physics_process(delta: float) -> void:
 	_clock += delta
-	$Halo.scale = Vector2.ONE * (1.5 + sin(_clock * pulse_speed) * pulse_amount)
-	$Orbit.rotation = _clock * 0.4
-
+	position = _home + Vector2(0, sin(_clock * float_speed) * float_height)
+	$Visual/Orbit.rotation = _clock * 0.3
 func on_bashed(_opposite_impulse: Vector2) -> void:
-	# Projectiles/enemies can apply this impulse to their own velocity instead.
-	if _flash != null and _flash.is_valid():
-		_flash.kill()
-	$Core.scale = _core_scale * 1.9
-	_flash = create_tween()
-	_flash.tween_property($Core, "scale", _core_scale, 0.3).set_trans(Tween.TRANS_QUAD)
+	$Burst.restart()
+	$Burst.emitting = true
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	$Visual.scale = Vector2(1.5, 0.65)
+	_tween = create_tween()
+	_tween.tween_property($Visual, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)

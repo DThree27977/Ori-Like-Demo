@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/crumbling_platform.gd" id="1_0ohrf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3ftd"]
+size = Vector2(128, 20)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_08fpb"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e16gs"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_fyfcc"]
+colors = PackedColorArray(0.4, 1.2, 1.4, 1, 0.4, 1.2, 1.4, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_odstf"]
+gradient = SubResource("Gradient_fyfcc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7im5f"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 180.0
+initial_velocity_min = 45.0
+initial_velocity_max = 130.0
+gravity = Vector3(0, 25, 0)
+damping_min = 35.0
+damping_max = 60.0
+scale_min = 0.025
+scale_max = 0.065
+color_ramp = SubResource("GradientTexture1D_odstf")
+
+[sub_resource type="Gradient" id="Gradient_acsx2"]
+offsets = PackedFloat32Array(0, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6k42a"]
+gradient = SubResource("Gradient_acsx2")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="CrumblingPlatform" type="StaticBody2D"]
+script = ExtResource("1_0ohrf")
+crumble_delay = 0.8
+absent_seconds = 3.0
+reform_seconds = 0.4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_q3ftd")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Stone" type="Polygon2D" parent="Visual"]
+material = SubResource("CanvasItemMaterial_08fpb")
+color = Color(0.13, 0.25, 0.3, 1)
+polygon = PackedVector2Array(-64, 0, 64, 0, 50, 30, -45, 35)
+
+[node name="Moss" type="Line2D" parent="Visual"]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(-64, 0, 64, 0)
+width = 4.0
+default_color = Color(0.3, 1.4, 1.1, 1)
+antialiased = true
+
+[node name="Crack" type="Line2D" parent="Visual"]
+material = SubResource("CanvasItemMaterial_08fpb")
+points = PackedVector2Array(-12, 0, 0, 12, -7, 24)
+width = 1.5
+default_color = Color(0.6, 1.5, 1.6, 1)
+antialiased = true
+
+[node name="Burst" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_e16gs")
+emitting = false
+amount = 45
+process_material = SubResource("ParticleProcessMaterial_7im5f")
+texture = SubResource("GradientTexture2D_6k42a")
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+visibility_rect = Rect2(-400, -400, 800, 800)
